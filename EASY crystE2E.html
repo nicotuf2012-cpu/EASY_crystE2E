@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EASY crystE2E | Project Kick-Off &amp; 14-Day Execution Protocol</title>
+  <meta name="apple-mobile-web-app-title" content="EASY crystE2E" />
+  <meta name="application-name" content="EASY crystE2E" />
+  <meta name="theme-color" content="#0284c7" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='50,6 88,28 88,72 50,94 12,72 12,28' fill='%23ffffff' stroke='url(%23g)' stroke-width='7'/%3E%3Cpolygon points='68,26 80,38 80,62 68,74 56,62 56,38' fill='%2306b6d4'/%3E%3Cpath d='M18,50 L48,50 L42,41 L54,50 L42,59 L48,50' stroke='%230284c7' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-steel: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-blue: #0284c7;
+      --accent-navy: #0c4a6e;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #059669;
+      --accent-emerald-bg: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 16px 48px 16px;
+    }
+
+    /* Top Action Bar */
+    .toolbar {
+      max-width: 960px;
+      margin: 16px auto 24px auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-steel);
+      border-radius: 12px;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar-title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .toolbar-title span {
+      color: var(--accent-blue);
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: var(--accent-navy);
+      border: 1px solid #bae6fd;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-steel);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border-color: #0369a1;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0369a1, #075985);
+    }
+
+    /* Main Sheet */
+    .sheet {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-steel);
+      border-radius: 16px;
+      padding: 44px 48px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Document Header */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 2px solid var(--border-light);
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .main-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .main-title .byline {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .sub-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .logo-box {
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border-steel);
+      border-radius: 14px;
+      padding: 12px 18px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Metadata Grid */
+    .meta-panel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-steel);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 36px;
+    }
+
+    .meta-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .meta-header-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .doc-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 24px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-steel);
+      border-radius: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .field-input[readonly] {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 38px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 3px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .badge-counter {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-steel);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .badge-counter.complete {
+      background: var(--accent-emerald-bg);
+      border-color: #a7f3d0;
+      color: var(--accent-emerald);
+    }
+
+    /* Check Cards (Gate 0 & Blueprint) */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 18px;
+      background: #ffffff;
+      border: 1px solid var(--border-steel);
+      border-radius: 11px;
+      transition: all 0.15s ease;
+    }
+
+    .check-card.checked {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .check-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      background: #e0f2fe;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .check-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .check-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .note-input {
+      width: 100%;
+      margin-top: 9px;
+      padding: 7px 11px;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .note-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    /* Sign-Off Grid */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .sign-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-steel);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sign-role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sign-role {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-navy);
+    }
+
+    .clear-sig-btn {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .sig-pad-frame {
+      position: relative;
+      height: 120px;
+      background: #ffffff;
+      border: 1px solid var(--border-steel);
+      border-radius: 9px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fixed-signature-img {
+      max-height: 94px;
+      max-width: 86%;
+      object-fit: contain;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    canvas.sig-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .sig-placeholder {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    .sig-baseline {
+      position: absolute;
+      bottom: 28px;
+      left: 20px;
+      right: 20px;
+      border-bottom: 1px dashed #cbd5e1;
+      pointer-events: none;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-bg);
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .sheet {
+        padding: 24px 20px;
+      }
+      .doc-header {
+        flex-direction: column;
+      }
+      .meta-grid,
+      .sign-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print A4 Optimization */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar,
+      .clear-sig-btn {
+        display: none !important;
+      }
+      .sheet {
+        max-width: 100%;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .check-card,
+      .sign-box,
+      .meta-panel {
+        break-inside: avoid;
+      }
+      .note-input:placeholder-shown {
+        display: none;
+      }
+      .field-input {
+        border: none;
+        border-bottom: 1px solid #cbd5e1;
+        border-radius: 0;
+        padding: 4px 2px;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Control Bar -->
+  <div class="toolbar">
+    <div class="toolbar-brand">
+      <div class="toolbar-title">EASY <span>crystE2E</span></div>
+      <span class="status-pill" id="overallProgress">0 / 12 Steps Verified</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="toggleExamplesBtn">Clear e.g. Examples</button>
+      <button type="button" class="btn" id="resetBtn">Reset Client Fields</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Export / Print PDF</button>
+    </div>
+  </div>
+
+  <!-- Main A4 Protocol Sheet -->
+  <main class="sheet">
+
+    <!-- Header -->
+    <header class="doc-header">
+      <div>
+        <div class="eyebrow">Execution Governance Suite</div>
+        <h1 class="main-title">EASY crystE2E <span class="byline">by crystE2E</span></h1>
+        <div class="subtitle">Project Kick-Off &amp; 14-Day Execution Protocol</div>
+        <div class="sub-caption">Bench-Verified Solid-State Development &amp; API Crystallization Scale-Up</div>
+      </div>
+
+      <!-- Original crystE2E Hexagon Water-to-Crystal Emblem -->
+      <div class="logo-box" aria-label="CRYSTE2E Official Logo">
+        <svg width="136" height="106" viewBox="0 0 260 205" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hexStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0369a1"/>
+              <stop offset="55%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+            <linearGradient id="waterGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="55%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="crystalLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e3a8a"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+            <linearGradient id="crystalRight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#67e8f9"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <!-- Hexagon -->
+          <polygon points="130,10 198,49 198,125 130,164 62,125 62,49" fill="#ffffff" stroke="url(#hexStroke)" stroke-width="4.5" stroke-linejoin="round"/>
+          <!-- Liquid Splash Arrow -->
+          <path d="M26,88 C32,74 48,66 64,72 C56,60 72,50 88,58 C100,64 110,74 126,75 L122,63 L152,87 L122,111 L126,99 C108,100 94,108 78,106 C64,104 54,114 42,108 C32,103 22,96 26,88 Z" fill="url(#waterGrad)"/>
+          <circle cx="44" cy="60" r="3.5" fill="#38bdf8"/>
+          <circle cx="106" cy="57" r="3" fill="#0ea5e9"/>
+          <circle cx="88" cy="116" r="4.5" fill="#0284c7"/>
+          <circle cx="52" cy="116" r="2.8" fill="#38bdf8"/>
+          <!-- Faceted Crystal -->
+          <polygon points="184,48 202,64 202,110 184,126 166,110 166,64" fill="url(#crystalRight)" stroke="#0369a1" stroke-width="1.5"/>
+          <polygon points="184,48 184,126 166,110 166,64" fill="url(#crystalLeft)"/>
+          <polygon points="184,48 202,64 184,82 166,64" fill="#a5f3fc" opacity="0.85"/>
+          <line x1="166" y1="64" x2="202" y2="64" stroke="#e0f2fe" stroke-width="1.2"/>
+          <line x1="166" y1="110" x2="202" y2="110" stroke="#0284c7" stroke-width="1.2"/>
+          <!-- Satellite Mini Crystals -->
+          <polygon points="157,54 161,60 157,66 153,60" fill="#0284c7"/>
+          <polygon points="212,62 216,68 212,74 208,68" fill="#22d3ee"/>
+          <polygon points="156,108 160,114 156,120 152,114" fill="#0284c7"/>
+          <polygon points="208,112 213,119 208,126 203,119" fill="#0ea5e9"/>
+          <!-- Wordmark -->
+          <text x="130" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900" letter-spacing="1.2">
+            <tspan fill="#0ea5e9">CRYST</tspan><tspan fill="#1e3a8a">E2E</tspan>
+          </text>
+          <text x="130" y="198" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="6.4" font-weight="700" letter-spacing="0.8" fill="#1e3a8a">
+            END-TO-END FRAMEWORK · SUCCESS-BASED. AFFORDABLE
+          </text>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Project Metadata -->
+    <section class="meta-panel">
+      <div class="meta-header">
+        <span class="meta-header-label">Project Metadata</span>
+        <span class="doc-code">DOC-ID: CE2E-KO-14D</span>
+      </div>
+      <div class="meta-grid">
+        <div class="field-group">
+          <label class="field-label" for="clientOrg">Client / Organization</label>
+          <input class="field-input persist" id="clientOrg" type="text" placeholder="e.g. Alpinex Pharma AG" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="projectRef">Project Reference</label>
+          <input class="field-input persist" id="projectRef" type="text" placeholder="e.g. CE2E-2026-014" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="compoundId">API / Compound ID</label>
+          <input class="field-input persist" id="compoundId" type="text" placeholder="e.g. APX-402 (Free Base)" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="leadConsultant">Lead Consultant</label>
+          <input class="field-input" id="leadConsultant" type="text" value="Nicolino Tufilli, Principal Consultant (crystE2E)" readonly />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="startDate">Sprint Start Date</label>
+          <input class="field-input persist" id="startDate" type="date" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="targetDate">Target Handover Date (+14 Days)</label>
+          <input class="field-input" id="targetDate" type="date" readonly />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Gate 0 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 01</div>
+          <h2 class="section-title">1. Gate 0: Pre-Sprint Readiness &amp; Governance</h2>
+          <p class="section-desc">Before laboratory execution begins, the following baseline requirements are verified jointly.</p>
+        </div>
+        <span class="badge-counter" id="gate0Counter">0 / 5 Verified</span>
+      </div>
+
+      <div class="checklist">
+        <div class="check-card" data-group="gate0">
+          <input type="checkbox" class="check-box persist-chk" id="g0_1" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <label class="check-title" for="g0_1">NDA &amp; IP Governance</label>
+            </div>
+            <div class="check-sub">Confidentiality agreement executed; full client ownership of all generated solid forms, data, and IP confirmed.</div>
+            <input type="text" class="note-input eg-field persist" id="g0_1_note" data-eg="e.g. Mutual NDA signed; 100% IP & crystal form ownership assigned to client." value="e.g. Mutual NDA signed; 100% IP & crystal form ownership assigned to client." placeholder="e.g. Mutual NDA signed; 100% IP & crystal form ownership assigned to client." />
+          </div>
+        </div>
+
+        <div class="check-card" data-group="gate0">
+          <input type="checkbox" class="check-box persist-chk" id="g0_2" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <label class="check-title" for="g0_2">Material Allocation</label>
+            </div>
+            <div class="check-sub">Minimum 2.0 g of starting API allocated (or adapted microprotocol agreed if &lt; 2.0 g).</div>
+            <input type="text" class="note-input eg-field persist" id="g0_2_note" data-eg="e.g. 2.5 g API Batch #B-09 received and logged at laboratory bench." value="e.g. 2.5 g API Batch #B-09 received and logged at laboratory bench." placeholder="e.g. 2.5 g API Batch #B-09 received and logged at laboratory bench." />
+          </div>
+        </div>
+
+        <div class="check-card" data-group="gate0">
+          <input type="checkbox" class="check-box persist-chk" id="g0_3" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <label class="check-title" for="g0_3">Input Purity Threshold</label>
+            </div>
+            <div class="check-sub">Starting material purity verified at &gt; 92% (HPLC / NMR) to prevent impurity-induced crystallization artifacts.</div>
+            <input type="text" class="note-input eg-field persist" id="g0_3_note" data-eg="e.g. CoA verified: 96.4% HPLC area purity, < 0.3% residual solvent." value="e.g. CoA verified: 96.4% HPLC area purity, < 0.3% residual solvent." placeholder="e.g. CoA verified: 96.4% HPLC area purity, < 0.3% residual solvent." />
+          </div>
+        </div>
+
+        <div class="check-card" data-group="gate0">
+          <input type="checkbox" class="check-box persist-chk" id="g0_4" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <label class="check-title" for="g0_4">EHS &amp; Containment Clearance</label>
+            </div>
+            <div class="check-sub">Potency level (OEB / HPAPI classification) cleared for the target laboratory bench.</div>
+            <input type="text" class="note-input eg-field persist" id="g0_4_note" data-eg="e.g. OEB 3 (OEL 10–100 µg/m³) cleared; SDS reviewed and approved." value="e.g. OEB 3 (OEL 10–100 µg/m³) cleared; SDS reviewed and approved." placeholder="e.g. OEB 3 (OEL 10–100 µg/m³) cleared; SDS reviewed and approved." />
+          </div>
+        </div>
+
+        <div class="check-card" data-group="gate0">
+          <input type="checkbox" class="check-box persist-chk" id="g0_5" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <label class="check-title" for="g0_5">Hardware &amp; Analytics Ready</label>
+            </div>
+            <div class="check-sub">Optical microscopy, melting point apparatus, propeller-stirred reactor, and HPLC online.</div>
+            <input type="text" class="note-input eg-field persist" id="g0_5_note" data-eg="e.g. Polarized light microscope, Büchi M-565, and HPLC method calibrated." value="e.g. Polarized light microscope, Büchi M-565, and HPLC method calibrated." placeholder="e.g. Polarized light microscope, Büchi M-565, and HPLC method calibrated." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: 14-Day Blueprint -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 02</div>
+          <h2 class="section-title">2. The 14-Day Protocol Execution Blueprint</h2>
+          <p class="section-desc">Each phase builds directly on empirical laboratory verification ("Bench-First") to de-risk scale-up and tech transfer.</p>
+        </div>
+        <span class="badge-counter" id="stepsCounter">0 / 7 Completed</span>
+      </div>
+
+      <div class="checklist">
+        <div class="check-card" data-group="steps">
+          <input type="checkbox" class="check-box persist-chk" id="s_1" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <span class="step-tag">Step 1</span>
+              <label class="check-title" for="s_1">Solvent &amp; Solubility Mapping</label>
+            </div>
+            <div class="check-sub">Systematic mapping across the polarity ladder: Methanol &amp; Lower Alcohols → Ketones → Esters → Ethers / Aromatics → Alkanes → Water (miscibility) → Higher boiling (DMF / NMP → Acetic Acid / Formic Acid).</div>
+            <input type="text" class="note-input eg-field persist" id="s_1_note" data-eg="e.g. Exclude ICH Class 1 solvents; focus on EtOH, IPA, EtOAc, Acetone, and Heptane." value="e.g. Exclude ICH Class 1 solvents; focus on EtOH, IPA, EtOAc, Acetone, and Heptane." placeholder="e.g. Exclude ICH Class 1 solvents; focus on EtOH, IPA, EtOAc, Acetone, and Heptane." />
+          </div>
+        </div>
+
+        <div class="check-card" data-group="steps">
+          <input type="checkbox" class="check-box persist-chk" id="s_2" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <span class="step-tag">Step 2</span>
+              <label class="check-title" for="s_2">Solid-State &amp; Slurry Trials</label>
+            </div>
+            <div class="check-sub">Polymorphic landscape screening, thermodynamic equilibration slurries (Overnight Rule), and initial laboratory-scale crystallization trials.</div>
+            <input type="text" class="note-input eg-field persist" id="s_2_note" data-eg="e.g. Prioritize slurry ripening at 25 °C & 50 °C to isolate the most stable anhydrate." value="e.g. Prioritize slurry ripening at 25 °C & 50 °C to isolate the most stable anhydrate." placeholder="e.g. Prioritize slurry ripening at 25 °C & 50 °C to isolate the most stable anhydrate." />
+          </div>
+        </div>
+
+        <div class="check-card" data-group="steps">
+          <input type="checkbox" class="check-box persist-chk" id="s_3" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <span class="step-tag">Step 3</span>
+              <label class="check-title" for="s_3">Salt &amp; Co-Crystal Design</label>
+            </div>
+            <div class="check-sub">Targeted screening matrix (Acid/Base classes, 0.80–0.90 eq. for labile groups), stoichiometric verification via NMR, CHNO elemental analysis, and water content.</div>
+            <input type="text" class="note-input eg-field persist" id="s_3_note" data-eg="e.g. Target non-hygroscopic crystalline salt (HCl, Mesylate, or Tosylate preferred)." value="e.g. Target non-hygroscopic crystalline salt (HCl, Mesylate, or Tosylate preferred)." placeholder="e.g. Target non-hygroscopic crystalline salt (HCl, Mesylate, or Tosylate preferred)." />
+          </div>
+        </div>
+
+        <div class="check-card" data-group="steps">
+          <input type="checkbox" class="check-box persist-chk" id="s_4" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <span class="step-tag">Step 4</span>
+              <label class="check-title" for="s_4">Validation &amp; Seeding</label>
+            </div>
+            <div class="check-sub">Reactor setup to confirm non-negotiable reproducibility and establish a defect-free, robust seeding protocol.</div>
+            <input type="text" class="note-input eg-field persist" id="s_4_note" data-eg="e.g. Scale-up target: 5.0 g reproducible batch with controlled PSD (D90 < 120 µm)." value="e.g. Scale-up target: 5.0 g reproducible batch with controlled PSD (D90 < 120 µm)." placeholder="e.g. Scale-up target: 5.0 g reproducible batch with controlled PSD (D90 < 120 µm)." />
+          </div>
+        </div>
+
+        <div class="check-card" data-group="steps">
+          <input type="checkbox" class="check-box persist-chk" id="s_5" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <span class="step-tag">Step 5</span>
+              <label class="check-title" for="s_5">Analytical &amp; Thermal Fingerprinting</label>
+            </div>
+            <div class="check-sub">Crystal habit and morphology (optical microscopy), thermal stability (melting point / DSC – TGA), and chemical integrity (HPLC).</div>
+            <input type="text" class="note-input eg-field persist" id="s_5_note" data-eg="e.g. Baseline XRPD & DSC reference files compared against client benchmark." value="e.g. Baseline XRPD & DSC reference files compared against client benchmark." placeholder="e.g. Baseline XRPD & DSC reference files compared against client benchmark." />
+          </div>
+        </div>
+
+        <div class="check-card" data-group="steps">
+          <input type="checkbox" class="check-box persist-chk" id="s_6" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <span class="step-tag">Step 6</span>
+              <label class="check-title" for="s_6">Purification &amp; Impurity Control</label>
+            </div>
+            <div class="check-sub">Pre-purification strategy, clarification filtration (e.g., Kieselguhr / activated carbon), and residual heavy metal monitoring.</div>
+            <input type="text" class="note-input eg-field persist" id="s_6_note" data-eg="e.g. Remove residual Pd catalyst (< 10 ppm) via activated carbon polish filtration." value="e.g. Remove residual Pd catalyst (< 10 ppm) via activated carbon polish filtration." placeholder="e.g. Remove residual Pd catalyst (< 10 ppm) via activated carbon polish filtration." />
+          </div>
+        </div>
+
+        <div class="check-card" data-group="steps">
+          <input type="checkbox" class="check-box persist-chk" id="s_7" />
+          <div class="check-body">
+            <div class="check-title-row">
+              <span class="step-tag">Step 7</span>
+              <label class="check-title" for="s_7">Scale-Up &amp; GMP Handover</label>
+            </div>
+            <div class="check-sub">Delivery of the reproducible crystallization protocol, physical reference sample, and complete analytical handover package.</div>
+            <input type="text" class="note-input eg-field persist" id="s_7_note" data-eg="e.g. Deliver 1.0 g seed reference sample + tech transfer report for 50 L pilot reactor." value="e.g. Deliver 1.0 g seed reference sample + tech transfer report for 50 L pilot reactor." placeholder="e.g. Deliver 1.0 g seed reference sample + tech transfer report for 50 L pilot reactor." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Kick-Off Sign-Off -->
+    <section class="section" style="margin-bottom: 12px;">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Section 03</div>
+          <h2 class="section-title">3. Kick-Off Sign-Off</h2>
+          <p class="section-desc">Joint authorization to initiate the 14-Day Execution Protocol under the agreed Gate 0 governance baseline.</p>
+        </div>
+      </div>
+
+      <div class="sign-grid">
+        <!-- Fixed crystE2E Lead Practitioner Signature -->
+        <div class="sign-box">
+          <div class="sign-role-header">
+            <span class="sign-role">crystE2E Lead Practitioner</span>
+          </div>
+          <div class="sig-pad-frame" aria-label="Official Signature of Nicolino Tufilli">
+            <img class="fixed-signature-img" src="data:image/png;base64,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" alt="Signature N. Tufilli" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="practitionerName">Printed Name</label>
+            <input class="field-input" id="practitionerName" type="text" value="Nicolino Tufilli" readonly />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="practitionerRole">Role / Title</label>
+            <input class="field-input" id="practitionerRole" type="text" value="Principal Consultant (crystE2E)" readonly />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="practitionerDate">Date</label>
+            <input class="field-input persist" id="practitionerDate" type="date" />
+          </div>
+          <div class="verified-badge">&#10003; SIGNED &amp; AUTHORIZED</div>
+        </div>
+
+        <!-- Client Project Lead Interactive Signature -->
+        <div class="sign-box">
+          <div class="sign-role-header">
+            <span class="sign-role">Client Project Lead</span>
+            <button type="button" class="clear-sig-btn" id="clearClientSig">Clear Signature</button>
+          </div>
+          <div class="sig-pad-frame">
+            <canvas class="sig-canvas" id="clientSigCanvas"></canvas>
+            <div class="sig-baseline"></div>
+            <div class="sig-placeholder" id="clientSigHint">Sign here (Touch / Stylus / Mouse)</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="clientName">Printed Name</label>
+            <input class="field-input persist" id="clientName" type="text" placeholder="e.g. Dr. Elena Vance" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="clientRole">Title / Role</label>
+            <input class="field-input persist" id="clientRole" type="text" placeholder="e.g. Head of Chemical Development" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="clientDate">Date</label>
+            <input class="field-input persist" id="clientDate" type="date" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="doc-footer">
+      <span>EASY crystE2E — Confidential Execution Protocol by crystE2E</span>
+      <span>Bench-Verified Solid-State &amp; Crystallization Advisory</span>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'easy_cryste2e_kickoff_final_v1';
+
+      function safeGetStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function safeSetStorage(data) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          // Ignore storage restrictions on Android content:// URIs
+        }
+      }
+
+      function todayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDaysISO(isoStr, days) {
+        if (!isoStr) return '';
+        const parts = isoStr.split('-').map(Number);
+        if (parts.length !== 3) return '';
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        dt.setDate(dt.getDate() + days);
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const d = String(dt.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      const startDateEl = document.getElementById('startDate');
+      const targetDateEl = document.getElementById('targetDate');
+      const practitionerDateEl = document.getElementById('practitionerDate');
+      const clientDateEl = document.getElementById('clientDate');
+
+      function updateTargetDate() {
+        targetDateEl.value = addDaysISO(startDateEl.value, 14);
+      }
+
+      startDateEl.addEventListener('change', () => {
+        updateTargetDate();
+        saveState();
+      });
+
+      function updateCounters() {
+        const g0Boxes = document.querySelectorAll('.check-card[data-group="gate0"] .check-box');
+        const stepBoxes = document.querySelectorAll('.check-card[data-group="steps"] .check-box');
+        let g0Done = 0;
+        let stepsDone = 0;
+
+        g0Boxes.forEach(cb => {
+          const card = cb.closest('.check-card');
+          if (cb.checked) {
+            g0Done++;
+            card.classList.add('checked');
+          } else {
+            card.classList.remove('checked');
+          }
+        });
+
+        stepBoxes.forEach(cb => {
+          const card = cb.closest('.check-card');
+          if (cb.checked) {
+            stepsDone++;
+            card.classList.add('checked');
+          } else {
+            card.classList.remove('checked');
+          }
+        });
+
+        const g0Badge = document.getElementById('gate0Counter');
+        const stepsBadge = document.getElementById('stepsCounter');
+        const overallBadge = document.getElementById('overallProgress');
+
+        g0Badge.textContent = `${g0Done} / ${g0Boxes.length} Verified`;
+        g0Badge.classList.toggle('complete', g0Done === g0Boxes.length);
+
+        stepsBadge.textContent = `${stepsDone} / ${stepBoxes.length} Completed`;
+        stepsBadge.classList.toggle('complete', stepsDone === stepBoxes.length);
+
+        overallBadge.textContent = `${g0Done + stepsDone} / ${g0Boxes.length + stepBoxes.length} Steps Verified`;
+      }
+
+      // Signature Canvas for Client
+      const canvas = document.getElementById('clientSigCanvas');
+      const ctx = canvas.getContext('2d');
+      const sigHint = document.getElementById('clientSigHint');
+      let drawing = false;
+      let hasSigned = false;
+
+      function resizeCanvas(restoreDataUrl) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = rect.width * ratio;
+        canvas.height = rect.height * ratio;
+        ctx.scale(ratio, ratio);
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#0f172a';
+        if (restoreDataUrl) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          };
+          img.src = restoreDataUrl;
+        }
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        drawing = true;
+        hasSigned = true;
+        sigHint.style.display = 'none';
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        if (!drawing) return;
+        drawing = false;
+        saveState();
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+
+      document.getElementById('clearClientSig').addEventListener('click', () => {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        hasSigned = false;
+        sigHint.style.display = 'block';
+        saveState();
+      });
+
+      // Save & Load State
+      function saveState() {
+        const state = {
+          inputs: {},
+          checks: {},
+          clientSig: hasSigned ? canvas.toDataURL('image/png') : ''
+        };
+        document.querySelectorAll('.persist').forEach(el => {
+          state.inputs[el.id] = el.value;
+        });
+        document.querySelectorAll('.persist-chk').forEach(cb => {
+          state.checks[cb.id] = cb.checked;
+        });
+        safeSetStorage(state);
+      }
+
+      function loadState() {
+        const state = safeGetStorage();
+        const today = todayISO();
+
+        if (state.inputs) {
+          Object.entries(state.inputs).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el) el.value = val;
+          });
+        }
+
+        if (!startDateEl.value) startDateEl.value = today;
+        if (!practitionerDateEl.value) practitionerDateEl.value = today;
+        if (!clientDateEl.value) clientDateEl.value = today;
+        updateTargetDate();
+
+        if (state.checks) {
+          Object.entries(state.checks).forEach(([id, checked]) => {
+            const cb = document.getElementById(id);
+            if (cb) cb.checked = Boolean(checked);
+          });
+        }
+        updateCounters();
+
+        if (state.clientSig) {
+          hasSigned = true;
+          sigHint.style.display = 'none';
+          resizeCanvas(state.clientSig);
+        } else {
+          resizeCanvas();
+        }
+        updateExampleButtonText();
+      }
+
+      document.querySelectorAll('.persist').forEach(el => {
+        el.addEventListener('input', saveState);
+      });
+
+      document.querySelectorAll('.persist-chk').forEach(cb => {
+        cb.addEventListener('change', () => {
+          updateCounters();
+          saveState();
+        });
+      });
+
+      // Toggle e.g. Examples
+      const toggleExamplesBtn = document.getElementById('toggleExamplesBtn');
+      function updateExampleButtonText() {
+        const egFields = document.querySelectorAll('.eg-field');
+        const hasAnyEg = Array.from(egFields).some(f => f.value.trim().startsWith('e.g.'));
+        toggleExamplesBtn.textContent = hasAnyEg ? 'Clear e.g. Examples' : 'Restore e.g. Examples';
+      }
+
+      toggleExamplesBtn.addEventListener('click', () => {
+        const egFields = document.querySelectorAll('.eg-field');
+        const hasAnyEg = Array.from(egFields).some(f => f.value.trim().startsWith('e.g.'));
+        egFields.forEach(f => {
+          if (hasAnyEg) {
+            if (f.value.trim().startsWith('e.g.')) f.value = '';
+          } else {
+            if (!f.value.trim()) f.value = f.getAttribute('data-eg') || '';
+          }
+        });
+        updateExampleButtonText();
+        saveState();
+      });
+
+      // Reset Client Fields (Preserves Bo's Signature, Name, Role & e.g. Examples)
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        const today = todayISO();
+        document.getElementById('clientOrg').value = '';
+        document.getElementById('projectRef').value = '';
+        document.getElementById('compoundId').value = '';
+        document.getElementById('clientName').value = '';
+        document.getElementById('clientRole').value = '';
+        startDateEl.value = today;
+        practitionerDateEl.value = today;
+        clientDateEl.value = today;
+        updateTargetDate();
+
+        document.querySelectorAll('.persist-chk').forEach(cb => {
+          cb.checked = false;
+        });
+        updateCounters();
+
+        const rect = canvas.parentElement.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        hasSigned = false;
+        sigHint.style.display = 'block';
+
+        saveState();
+      });
+
+      window.addEventListener('resize', () => {
+        const currentSig = hasSigned ? canvas.toDataURL('image/png') : '';
+        resizeCanvas(currentSig);
+      });
+
+      loadState();
+    })();
+  </script>
+</body>
+</html>
